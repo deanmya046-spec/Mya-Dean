@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wedding Nanny | On-site Wedding Childcare</title>
+  <meta name="description" content="Wedding Nanny provides calm, safe, on-site childcare during weddings so parents can relax and couples can enjoy their day." />
+  <style>
+    :root{
+      --bg:#fbfaf8;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#b08a7a;      /* warm neutral */
+      --accent2:#6f7a6b;     /* sage-ish */
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --radius: 20px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(176,138,122,.18), transparent 55%),
+                  radial-gradient(1000px 600px at 80% 0%, rgba(111,122,107,.14), transparent 50%),
+                  var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    header{
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(251,250,248,.75);
+      border-bottom:1px solid rgba(229,231,235,.7);
+      z-index:50;
+    }
+    .nav{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow: 0 0 0 6px rgba(176,138,122,.12);
+    }
+    .links{
+      display:flex; gap:14px; flex-wrap:wrap;
+      font-size:14px;
+    }
+    .links a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+    }
+    .links a:hover{background:rgba(17,24,39,.05); color:var(--text)}
+    .btn{
+      border:1px solid rgba(176,138,122,.35);
+      background: linear-gradient(135deg, rgba(176,138,122,.12), rgba(111,122,107,.10));
+      padding:10px 12px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr;} }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(229,231,235,.8);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-left{padding:30px}
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      color:var(--muted);
+      font-size:14px;
+      padding:8px 12px;
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:999px;
+      background: rgba(251,250,248,.8);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){ h1{font-size:36px} }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      max-width:54ch;
+      margin:0 0 18px;
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:12px;
+      align-items:center;
+    }
+    .primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      border:none;
+      padding:12px 14px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+      box-shadow: 0 10px 20px rgba(176,138,122,.22);
+    }
+    .primary:hover{transform:translateY(-1px)}
+    .secondary{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(229,231,235,.9);
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+      color:var(--text);
+      background:white;
+    }
+    .secondary:hover{background:rgba(17,24,39,.03)}
+    .mini{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px; color:var(--muted); font-size:14px;
+    }
+    .mini span{display:inline-flex; gap:8px; align-items:center}
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(111,122,107,.14);
+      border:1px solid rgba(111,122,107,.25);
+      display:inline-flex; align-items:center; justify-content:center;
+      font-size:12px; color:var(--accent2);
+      font-weight:900;
+    }
+
+    .hero-right{padding:22px}
+    .panel-title{font-weight:800; margin:0 0 8px; letter-spacing:.2px}
+    .panel-sub{margin:0 0 16px; color:var(--muted); font-size:14px}
+    .info{
+      display:grid; gap:12px;
+    }
+    .info .row{
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:16px;
+      padding:14px;
+      background: rgba(251,250,248,.7);
+    }
+    .row b{display:block; margin-bottom:4px}
+    .row small{color:var(--muted)}
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(229,231,235,.9);
+      color:var(--muted);
+      font-size:13px;
+      background:white;
+      margin-top:12px;
+    }
+
+    section{margin-top:26px}
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr;} }
+
+    .tile{padding:18px}
+    .tile h3{margin:6px 0 8px; font-size:18px}
+    .tile p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:38px; height:38px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(176,138,122,.18), rgba(111,122,107,.14));
+      border:1px solid rgba(229,231,235,.9);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; color:var(--text);
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .pricing{grid-template-columns:1fr;} }
+    .price-card{padding:20px}
+    .price-top{
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:12px;
+    }
+    .tag{
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(176,138,122,.12);
+      border:1px solid rgba(176,138,122,.25);
+      color:var(--accent);
+      font-weight:700;
+      font-size:12px;
+    }
+    .price{
+      font-size:30px; font-weight:900; letter-spacing:-.4px;
+      margin:8px 0 4px;
+    }
+    .note{color:var(--muted); font-size:13px; margin:0 0 12px}
+    ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px}
+    li{margin:8px 0}
+
+    .faq{display:grid; gap:12px}
+    details{
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:16px;
+      padding:14px 16px;
+      background: rgba(251,250,248,.7);
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); font-size:14px}
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .contact{grid-template-columns:1fr;} }
+    form{display:grid; gap:10px}
+    label{font-size:13px; color:var(--muted)}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(229,231,235,.95);
+      background:white;
+      font: inherit;
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .form-row{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    @media (max-width: 520px){ .form-row{grid-template-columns:1fr;} }
+    .submit{
+      border:none;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:800;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+    }
+    .submit:hover{transform:translateY(-1px)}
+    footer{
+      margin-top:28px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+    .hr{height:1px;background:rgba(229,231,235,.9); margin:22px 0}
+    .smallcaps{font-variant: all-small-caps; letter-spacing:.6px}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Wedding Nanny Home">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Wedding Nanny</span>
+    </a>
+
+    <nav class="links" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Book</a>
+    </nav>
+
+    <a class="btn" href="#contact">Get a Quote</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <section class="card hero-left" aria-label="Hero">
+      <div class="kicker">
+        <span class="smallcaps">On-site wedding childcare</span>
+        <span style="opacity:.55">•</span>
+        <span>Calm care for little guests</span>
+      </div>
+
+      <h1>Let parents relax.<br/>Keep kids happy.</h1>
+      <p class="sub">
+        Wedding Nanny provides safe, engaging childcare during weddings and events — so couples enjoy their day and families feel included.
+      </p>
+
+      <div class="cta-row">
+        <a class="primary" href="#contact">Check Availability</a>
+        <a class="secondary" href="#services">See Services</a>
+      </div>
+
+      <div class="mini" aria-label="Key benefits">
+        <span><span class="check">✓</span> Ages 1–12+</span>
+        <span><span class="check">✓</span> Ceremony + reception</span>
+        <span><span class="check">✓</span> Games, crafts, quiet corner</span>
+        <span><span class="check">✓</span> Parent updates when needed</span>
+      </div>
+    </section>
+
+    <aside class="card hero-right" aria-label="Quick info">
+      <p class="panel-title">Quick details</p>
+      <p class="panel-sub">Perfect for venues, planners, and couples hosting family-friendly weddings.</p>
+
+      <div class="info">
+        <div class="row">
+          <b>What we do</b>
+          <small>Professional, on-site childcare & activities during your wedding.</small>
+        </div>
+        <div class="row">
+          <b>Where we work</b>
+          <small>Your venue, hotel suite, or designated childcare room.</small>
+        </div>
+        <div class="row">
+          <b>Safety first</b>
+          <small>Clear ratios, check-in/out, and age-appropriate supervision.</small>
+        </div>
+      </div>
+
+      <div class="badge" title="You can edit these details anytime in this file.">
+        📍 Serving: <span id="serviceArea">Waterloo Region + nearby</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="hr"></div>
+    <h2 style="margin:0 0 12px; font-size:26px; letter-spacing:-.3px;">Services</h2>
+
+    <div class="grid3">
+      <div class="card tile">
+        <div class="icon">🎨</div>
+        <h3>Kids Activity Zone</h3>
+        <p>Crafts, games, and quiet activities designed to match your wedding schedule and space.</p>
+      </div>
+
+      <div class="card tile">
+        <div class="icon">🧸</div>
+        <h3>On-Site Childcare</h3>
+        <p>Supervision during ceremony and reception, with help for meals, bathroom breaks, and transitions.</p>
+      </div>
+
+      <div class="card tile">
+        <div class="icon">🌙</div>
+        <h3>Late-Night Wind-Down</h3>
+        <p>Calm bedtime routines, movies/quiet corner, and a soothing environment for tired little guests.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="hr"></div>
+    <h2 style="margin:0 0 6px; font-size:26px; letter-spacing:-.3px;">Pricing</h2>
+    <p style="margin:0 0 14px; color:var(--muted); max-width:70ch;">
+      Wedding childcare is priced by the hour and scaled by the number of children/ages to keep supervision safe and smooth.
+      Edit these numbers anytime to match your area.
+    </p>
+
+    <div class="pricing">
+      <div class="card price-card">
+        <div class="price-top">
+          <div>
+            <div class="tag">Most popular</div>
+            <div class="price">$40/hour</div>
+            <p class="note">Per nanny • 4-hour minimum</p>
+          </div>
+          <div class="icon" aria-hidden="true">💍</div>
+        </div>
+        <ul>
+          <li>1 nanny typically supports: 1–4 kids (depending on ages)</li>
+          <li>Check-in/out system + supervision throughout</li>
+          <li>Basic activity kit included (colouring, games, toys)</li>
+        </ul>
+      </div>
+
+      <div class="card price-card">
+        <div class="price-top">
+          <div>
+            <div class="tag" style="background:rgba(111,122,107,.12); border-color:rgba(111,122,107,.25); color:var(--accent2);">Add-ons</div>
+            <div class="price">+$50–$100</div>
+            <p class="note">Optional extras</p>
+          </div>
+          <div class="icon" aria-hidden="true">✨</div>
+        </div>
+        <ul>
+          <li>Premium craft/activity station (wedding-themed)</li>
+          <li>Late-night rate after 10pm: +$10/hr per nanny</li>
+          <li>Travel outside service area: +$25–$50</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin:14px 0 0; color:var(--muted); font-size:14px;">
+      <b>Tip:</b> Keep pricing simple: <b>nannies × hours</b>. Weddings with 6–10 kids usually need <b>2 nannies</b>.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="hr"></div>
+    <h2 style="margin:0 0 12px; font-size:26px; letter-spacing:-.3px;">FAQ</h2>
+
+    <div class="faq">
+      <details>
+        <summary>How many nannies do we need?</summary>
+        <p>
+          It depends on ages and the venue. As a starting point: one nanny for 3–4 toddlers, or 5–6 school-aged kids.
+          Mixed ages usually needs extra support.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where does childcare happen at the wedding?</summary>
+        <p>
+          A designated room is ideal (venue suite, hotel room, or quiet space). We can also run a supervised kids’ area near the reception if preferred.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you provide toys and activities?</summary>
+        <p>
+          Yes — basic activities are included. You can also upgrade to a premium activity station with crafts and themed games.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do bookings work?</summary>
+        <p>
+          You request a quote, we confirm availability, then secure the date with a deposit and a simple agreement.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT / BOOKING -->
+  <section id="contact">
+    <div class="hr"></div>
+    <h2 style="margin:0 0 10px; font-size:26px; letter-spacing:-.3px;">Book Wedding Nanny</h2>
+    <p style="margin:0 0 14px; color:var(--muted); max-width:70ch;">
+      Fill this out for a quote. (This form uses your email app by default — you can upgrade later to a real form.)
+    </p>
+
+    <div class="contact">
+      <div class="card" style="padding:18px;">
+        <h3 style="margin:0 0 8px;">Contact</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:14px;">
+          Replace these with your real business details:
+        </p>
+
+        <div class="info" style="gap:10px;">
+          <div class="row">
+            <b>Email</b>
+            <small><a href="mailto:yourname@email.com">yourname@email.com</a></small>
+          </div>
+          <div class="row">
+            <b>Instagram</b>
+            <small><a href="#" onclick="alert('Replace this link with your Instagram URL!'); return false;">@WeddingNanny</a></small>
+          </div>
+          <div class="row">
+            <b>Service area</b>
+            <small>Waterloo Region + surrounding areas</small>
+          </div>
+        </div>
+
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px;">
+          Want this to look even more real? Add 3–5 photos of a kids activity setup (even staged at home).
+        </p>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <h3 style="margin:0 0 8px;">Request a Quote</h3>
+
+        <form id="quoteForm">
+          <div class="form-row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" placeholder="e.g., Sarah &
